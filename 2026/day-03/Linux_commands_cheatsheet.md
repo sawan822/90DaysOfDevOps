@@ -19,6 +19,8 @@ Linux Commands For DevOps
 11. ping (website.com) => To Check Reachablity to the website or another Computer
 12. ip a, ip -br a => To Display, Add and Remove IPv4 and IPv6 addresses on network interfaces, replacing the legacy ifconfig tool.
 13. dig =>  It performs DNS lookups and displays the answers that are returned from the name server(s) that were queried.
+14. ip link show => displays low-level link-layer details for the network interfaces on a Linux system, including whether each interface is UP or DOWN, its MAC address, and its MTU.
+15. ip route show => The ip route show command in Linux displays your system's routing table, which lists where network traffic should be sent to reach different IP addresses or subnets.
 
 
 
