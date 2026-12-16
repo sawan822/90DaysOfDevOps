@@ -1,81 +1,102 @@
-# Day For To Become An DevOps Engineer
-1. Process Command ![notes](./Images/process-linux.jpeg)
+# Day 04 – Becoming a DevOps Engineer
 
-## Two Log Commands
-1. Diffrence Between journalctl and systemctl
-=> systemctl status <unit> shows current state, PID, memory, and just a brief snippet of recent logs. journalctl gives you full, filterable log history across boots, times, and priority levels.
+## 1. Process Commands
 
-2. Tail Command => tail -n 50 app.txt
-This Will Read the last 50 lines in my txt file.
+![Process Linux](./Images/process-linux.jpeg)
 
-## Inspect systemd Services
-1. i Used Command => sudo systemctl status nginx.
-Result:
-ubuntu@ip-172-31-40-253:~$ sudo systemctl status nginx
+## 2. Two Log Commands
+
+### 1. Difference Between `journalctl` and `systemctl`
+
+- **systemctl status:** Shows the current state of a service, PID, memory usage, and a brief snippet of recent logs.
+- **journalctl:** Provides complete, filterable log history across system boots, time ranges, and priority levels.
+
+### 2. Tail Command
+
+```bash
+tail -n 50 app.txt
+```
+
+**Explanation:** This command displays the last 50 lines of the `app.txt` file.
+
+## 3. Inspect systemd Services
+
+### 1. Check Nginx Service Status
+
+**Command:**
+
+```bash
+sudo systemctl status nginx
+```
+
+**Result:**
+
+```text
 ● nginx.service - A high performance web server and a reverse proxy server
-     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enab>
-     Active: active (running) since Wed 2026-12-16 07:29:18 UTC; 48min ago
- Invocation: 4b6909e156e14a688ddc20cd2415f402
-       Docs: man:nginx(8)
-    Process: 611 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process >
-    Process: 657 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code>
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running)
    Main PID: 677 (nginx)
-      Tasks: 3 (limit: 627)
-     Memory: 4.6M (peak: 5.1M)
+      Tasks: 3
+     Memory: 4.6M
         CPU: 39ms
-     CGroup: /system.slice/nginx.service
-             ├─677 "nginx: master process /usr/sbin/nginx -g daemon on; master_pr>
-             ├─680 "nginx: worker process"
-             └─682 "nginx: worker process"
 
-Dec 16 07:29:17 ip-172-31-40-253 systemd[1]: Starting nginx.service - A high perf>
-Dec 16 07:29:18 ip-172-31-40-253 systemd[1]: Started nginx.service - A high perfo> 
+Dec 16 07:29:17 systemd[1]: Starting nginx.service
+Dec 16 07:29:18 systemd[1]: Started nginx.service
+```
 
-2. Command => sudo systemctl status docker.
-Result:
+**Observation:** The Nginx service is active and running successfully.
+
+### 2. Check Docker Service Status
+
+**Command:**
+
+```bash
+sudo systemctl status docker
+```
+
+**Result:**
+
+```text
 ● docker.service - Docker Application Container Engine
-     Loaded: loaded (/usr/lib/systemd/system/docker.service; enabled; preset: ena>
-     Active: active (running) since Wed 2026-12-16 07:29:20 UTC; 53min ago
- Invocation: aa4c9a8e84114cb293ad5aab480432e1
-TriggeredBy: ● docker.socket
-       Docs: https://docs.docker.com
-   Main PID: 916 (dockerd)
-      Tasks: 9
-     Memory: 92.2M (peak: 92.9M)
-        CPU: 695ms
-     CGroup: /system.slice/docker.service
-             └─916 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/contain>
+     Loaded: loaded (/usr/lib/systemd/system/docker.service; enabled; preset: enabled)
+     Active: active (running)
+ TriggeredBy: ● docker.socket
+      Main PID: 916 (dockerd)
+         Tasks: 9
+        Memory: 92.2M
+           CPU: 695ms
 
-Dec 16 07:29:20 ip-172-31-40-253 dockerd[916]: time="2026-12-16T07:29:20.39330260>
-Dec 16 07:29:20 ip-172-31-40-253 dockerd[916]: time="2026-12-16T07:29:20.43246215>
-Dec 16 07:29:20 ip-172-31-40-253 dockerd[916]: time="2026-12-16T07:29:20.43773358>
-Dec 16 07:29:20 ip-172-31-40-253 dockerd[916]: time="2026-12-16T07:29:20.78643722>
-Dec 16 07:29:20 ip-172-31-40-253 dockerd[916]: time="2026-12-16T07:29:20.80594826>
-Dec 16 07:29:20 ip-172-31-40-253 dockerd[916]: time="2026-12-16T07:29:20.80706492>
-Dec 16 07:29:20 ip-172-31-40-253 dockerd[916]: time="2026-12-16T07:29:20.85137234>
-Dec 16 07:29:20 ip-172-31-40-253 dockerd[916]: time="2026-12-16T07:29:20.86258656>
-Dec 16 07:29:20 ip-172-31-40-253 systemd[1]: Started docker.service - Docker Appl>
-Dec 16 07:29:20 ip-172-31-40-253 dockerd[916]: time="2026-12-16T07:29:20.86272010>
+Dec 16 07:29:20 systemd[1]: Started docker.service
+```
 
-3. command => sudo systemctl stop nginx
-Result:
+**Observation:** The Docker service is active and running successfully.
+
+### 3. Stop Nginx Service
+
+**Command:**
+
+```bash
+sudo systemctl stop nginx
+```
+
+**Result:**
+
+```text
 ○ nginx.service - A high performance web server and a reverse proxy server
-     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enab>
-     Active: inactive (dead) since Wed 2026-12-16 08:24:02 UTC; 27s ago
-   Duration: 54min 43.687s
- Invocation: 4b6909e156e14a688ddc20cd2415f402
-       Docs: man:nginx(8)
-    Process: 611 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process >
-    Process: 657 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code>
-    Process: 1956 ExecStop=/sbin/start-stop-daemon --quiet --stop --retry QUIT/5 >
-   Main PID: 677 (code=exited, status=0/SUCCESS)
-   Mem peak: 6.6M
-        CPU: 106ms
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: inactive (dead)
+      Main PID: 677 (code=exited, status=0/SUCCESS)
+```
 
-Dec 16 07:29:17 ip-172-31-40-253 systemd[1]: Starting nginx.service - A high perf>
-Dec 16 07:29:18 ip-172-31-40-253 systemd[1]: Started nginx.service - A high perfo>
-Dec 16 08:24:01 ip-172-31-40-253 systemd[1]: Stopping nginx.service - A high perf>
-Dec 16 08:24:02 ip-172-31-40-253 systemd[1]: nginx.service: Deactivated successfu>
-Dec 16 08:24:02 ip-172-31-40-253 systemd[1]: Stopped nginx.service - A high perfo
+**Observation:** The Nginx service has been stopped successfully. Its current status is `inactive (dead)`.
 
- 
+---
+
+## Key Learnings
+
+- Understood the difference between `journalctl` and `systemctl`.
+- Learned how to read the last 50 lines of a file using `tail`.
+- Practiced checking Nginx and Docker service statuses.
+- Learned how to stop a Linux service using `systemctl`.
+
+**Day 04 completed! 🚀**
