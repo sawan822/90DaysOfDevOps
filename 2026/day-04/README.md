@@ -25,7 +25,7 @@ or
 Your note should show what you actually ran on your system.
 
 ---
-
+  
 ## Guidelines
 Follow these rules while creating your practice note:
 
