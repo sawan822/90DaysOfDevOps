@@ -5,6 +5,80 @@
 ![Process Linux](./Images/process-linux.jpeg)
 ![Process Linux](./Images/process-linux-2.jpeg)
 
+### top Command
+``` text top - display Linux processes
+     The  top  program provides a dynamic real-time view of a running system.  It can display system summary information as well as a list of processes or threads currently being managed by the Linux kernel.
+     The types of system summary information shown and the types, order and size of information displayed for processes are all user  configurable  and  that  configuration  can  be  made  persistent  across
+     restarts.
+```
+**Command:**
+
+```bash
+top
+```
+**Result:**
+
+```text
+top - 09:06:32 up  1:37,  3 users,  load average: 0.03, 0.01, 0.00
+Tasks: 123 total,   1 running, 122 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.2 sy,  0.0 ni, 99.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :    908.6 total,     97.6 free,    355.2 used,    567.1 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.    553.4 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+    702 root      20   0 1793240  46580  32320 S   0.3   5.0   0:06.44 containerd
+      1 root      20   0   25120  15856  10996 S   0.0   1.7   0:01.56 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_workqueue_release
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_gp
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-sync_wq
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-kvfree_rcu_reclaim
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-slub_flushwq
+      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-netns
+     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-kblockd
+     13 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-mm_percpu_wq
+     14 root      20   0       0      0      0 S   0.0   0.0   0:00.00 ksoftirqd/0
+     15 root      20   0       0      0      0 I   0.0   0.0   0:00.10 rcu_sched
+     16 root      20   0       0      0      0 S   0.0   0.0   0:00.00 rcu_exp_par_gp_kthread_worker/0
+     17 root      20   0       0      0      0 S   0.0   0.0   0:00.00 rcu_exp_gp_kthread_worker
+     18 root      rt   0       0      0      0 S   0.0   0.0   0:00.02 migration/0
+     19 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kprobe-optimizer
+     20 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/0
+     21 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0
+     22 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1
+     23 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/1
+     24 root      rt   0       0      0      0 S   0.0   0.0   0:00.01 migration/1
+     25 root      20   0       0      0      0 S   0.0   0.0   0:00.00 ksoftirqd/1
+     27 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/1:0H-kblockd
+     28 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kdevtmpfs
+     29 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-inet_frag_wq
+     30 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_kthread
+     31 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_rude_kthread
+     32 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kauditd
+     33 root       0 -20       0      0      0 S   0.0   0.0   0:00.34 pr/ttyS0
+     34 root      20   0       0      0      0 S   0.0   0.0   0:00.00 khungtaskd
+     36 root      20   0       0      0      0 S   0.0   0.0   0:00.00 oom_reaper
+     39 root      20   0       0      0      0 S   0.0   0.0   0:00.42 kcompactd0
+     40 root      25   5       0      0      0 S   0.0   0.0   0:00.00 ksmd
+     41 root      39  19       0      0      0 S   0.0   0.0   0:00.00 khugepaged
+     42 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-kblockd
+     43 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-blkcg_punt_bio
+     44 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-kintegrityd
+     45 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 irq/9-acpi
+     47 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-tpm_dev_wq
+     48 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-ata_sff
+     49 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-md_bitmap
+     50 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-md_llbitmap_io
+     51 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-md_llbitmap_unplug
+     52 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-edac-poller
+     53 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-devfreq_wq
+     54 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 watchdogd
+     55 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-quota_events_unbound
+     56 root      20   0       0      0      0 S   0.0   0.0   0:00.05 kswapd0
+     57 root      20   0       0      0      0 S   0.0   0.0   0:00.00 ecryptfs-kthread
+     58 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-kthrotld
+
+```
 ## 2. Two Log Commands
 
 ### 1. Difference Between `journalctl` and `systemctl`
