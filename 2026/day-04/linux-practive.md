@@ -168,6 +168,7 @@ sudo systemctl stop nginx
 
 - Understood the difference between `journalctl` and `systemctl`.
 - Learned how to read the last 50 lines of a file using `tail`.
+- what are the main purpose of useing `top`.
 - Practiced checking Nginx and Docker service statuses.
 - Learned how to stop a Linux service using `systemctl`.
 
