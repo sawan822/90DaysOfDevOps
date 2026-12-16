@@ -3,6 +3,7 @@
 ## 1. Process Commands
 
 ![Process Linux](./Images/process-linux.jpeg)
+![Process Linux](./Images/process-linux-2.jpeg)
 
 ## 2. Two Log Commands
 
