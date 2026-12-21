@@ -14,3 +14,10 @@ Main Example:
 Think of your Linux server like a busy office building with security cameras and sign-in sheets. Every time someone enters a room, turns on a machine, or drops a box, a note is written down. Log tracing is simply reading those notes in order to solve a mystery—like why a website crashed or why a user couldn't log in.
 ```
 ![Nginx_Service_Logs](./Images/Service_Logs_Nginx.png)
+
+# Run Book
+![Run_Book_Page_One](./Images/runbook-page-one.jpeg)
+![Run_Book_Page_Two](./Images/runbook-page-two.jpeg)
+
+# htop Command
+1[htop-command-view](./Images/htop-linux-command.png)
