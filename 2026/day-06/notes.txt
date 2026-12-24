@@ -1,0 +1,11 @@
+Day 6 To Become an DevOps Engineer
+
+1. Createing File name = sawanintro.txt
+Command: touch sawanintro.txt
+2. writeing In the File
+Command: Vim sawanintro.txt
+Start writeing: press i => start typing
+3. exit from the editor
+press Esc button THEN Command: :wq => stands for write and quit
+4. read the file 
+Command: cat sawanintro.txt
